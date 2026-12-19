@@ -1,0 +1,152 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CustomRadio</AssemblyName>
+    <RootNamespace>CustomRadio</RootNamespace>
+    <Version>1.0.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GameDir Condition="'$(GameDir)' == ''">/home/salmon/.local/share/Steam/steamapps/common/The Long Drive</GameDir>
+    <ManagedDir>$(GameDir)/TheLongDrive_Data/Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NVorbis" Version="0.10.5" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="YoutubeExplode" Version="6.6.4" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="Concentus" Version="2.2.3" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="NLayer" Version="3.0.1" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="SharpJaad.AAC" Version="0.2.1" GeneratePathProperty="true" ExcludeAssets="all" />
+    <PackageReference Include="System.ValueTuple" Version="4.5.0" GeneratePathProperty="true" ExcludeAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="stations/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="default_config.cfg" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="default_config.cfg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="NVorbis">
+      <HintPath>$(PkgNVorbis)/lib/net45/NVorbis.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="YoutubeExplode">
+      <HintPath>$(NuGetPackageRoot)youtubeexplode/6.6.4/lib/netstandard2.0/YoutubeExplode.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Concentus">
+      <HintPath>$(NuGetPackageRoot)concentus/2.2.3/lib/net452/Concentus.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="NLayer">
+      <HintPath>$(NuGetPackageRoot)nlayer/3.0.1/lib/netstandard2.0/NLayer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="SharpJaad.AAC">
+      <HintPath>$(NuGetPackageRoot)sharpjaad.aac/0.2.1/lib/netstandard2.0/SharpJaad.AAC.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="TLDRevamp.Multiplayer">
+      <HintPath>$(GameDir)/BepInEx/plugins/TLDRevamp/TLDRevamp.Multiplayer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Text.Json">
+      <HintPath>$(NuGetPackageRoot)system.text.json/10.0.14/lib/net462/System.Text.Json.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web">
+      <HintPath>$(NuGetPackageRoot)system.text.encodings.web/10.0.14/lib/net462/System.Text.Encodings.Web.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+      <HintPath>$(NuGetPackageRoot)microsoft.bcl.asyncinterfaces/10.0.14/lib/net462/Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.IO.Pipelines">
+      <HintPath>$(NuGetPackageRoot)system.io.pipelines/10.0.14/lib/net462/System.IO.Pipelines.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>$(NuGetPackageRoot)system.threading.tasks.extensions/4.6.3/lib/net462/System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>$(NuGetPackageRoot)system.memory/4.6.3/lib/net462/System.Memory.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <HintPath>$(NuGetPackageRoot)system.buffers/4.6.1/lib/net462/System.Buffers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>$(NuGetPackageRoot)system.numerics.vectors/4.6.1/lib/net462/System.Numerics.Vectors.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>$(NuGetPackageRoot)system.runtime.compilerservices.unsafe/6.1.2/lib/net462/System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.ValueTuple">
+      <HintPath>$(NuGetPackageRoot)system.valuetuple/4.5.0/lib/net47/System.ValueTuple.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Unity 2022 ships a netstandard 2.1 facade; compile against it while still
+         emitting a netstandard-targeted library for BepInEx 5 / Mono. -->
+    <Reference Include="netstandard">
+      <HintPath>$(ManagedDir)/netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>$(ManagedDir)/System.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>$(ManagedDir)/System.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="mscorlib">
+      <HintPath>$(ManagedDir)/mscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)/BepInEx/core/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)/BepInEx/core/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ManagedDir)/UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>$(ManagedDir)/UnityEngine.UnityWebRequestModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>$(ManagedDir)/UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
