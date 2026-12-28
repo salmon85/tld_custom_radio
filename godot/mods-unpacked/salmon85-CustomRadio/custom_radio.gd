@@ -12,6 +12,10 @@ const FFMPEG_URL := "https://github.com/eugeneware/ffmpeg-static/releases/downlo
 # yt-dlp nightly: the current stable Windows exe (2026.12.12) fails under Proton/Wine
 # with a PyInstaller "Security validation failure" (yt-dlp #18149, fixed in nightly).
 const YTDLP_URL := "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest/download/yt-dlp.exe"
+# The Number Stations recording (~130 MB) is not in the mod zip; it is fetched from the
+# GitHub release asset into the stations folder on first start when missing.
+const NUMBER_STATIONS_PATH := "user://CustomRadio/stations/number_stations_combined.ogg"
+const NUMBER_STATIONS_URL := "https://github.com/salmon85/tld_custom_radio/releases/latest/download/number_stations_combined.ogg"
 
 const AM_MIN := 540.0
 const AM_MAX := 1600.0
@@ -48,6 +52,9 @@ const DEFAULT_CFG := """# CustomRadio — internet radio for the car radio in Th
 #                                   false on the host refuses sharing, false on a client keeps its own)
 
 # Examples (uncomment to use):
+# The Number Stations recording is downloaded on first start to
+# user://CustomRadio/stations/number_stations_combined.ogg when that file is missing:
+# NumberStations = AM 1420 | stations/number_stations_combined.ogg
 # Kohina        = AM 1000 | https://kohina.duckdns.org/playlist_https.m3u
 # Nectarine     = AM 1060 | https://scenestream.io/necta128.ogg
 # Ericade       = AM 1030 | https://radio.ericade.net/sc/stream/1/
@@ -314,6 +321,8 @@ static func _start(ps: Stream, st: Dictionary) -> void:
 	if url == "":
 		LOGS.log("station '%s' has no url" % ps.station_name)
 		return
+	if ps.error == "waiting for file":
+		ps.error = ""
 	var ff := tool("ffmpeg")
 	if ff == "":
 		request_download("ffmpeg")
@@ -348,9 +357,11 @@ static func _start(ps: Stream, st: Dictionary) -> void:
 	if url.begins_with("http://") or url.begins_with("https://"):
 		ps.begin(url, ff, "", PackedStringArray())
 		return
-	ps.error = "unknown url"
-	ps.state = Stream.State.DEAD
-	LOGS.log("station '%s': cannot play '%s'" % [ps.station_name, url])
+	# A local path that is not there yet: wait quietly instead of failing (the Number
+	# Stations recording may still be downloading).
+	if ps.error != "waiting for file":
+		ps.error = "waiting for file"
+		LOGS.log("station '%s': waiting for %s" % [ps.station_name, url])
 
 
 ## True when the station's content is seekable (local file or YouTube), so its

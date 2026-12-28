@@ -56,6 +56,14 @@ the yt-dlp nightly build — the stable 2026.12.12 Windows exe fails under
 Proton/Wine with a PyInstaller validation error, yt-dlp #18149) the same way.
 Set `autodownload = false` in the config to manage those files yourself.
 
+The Number Stations recording (`stations/number_stations_combined.ogg`, ~130 MB)
+is not in the mod zip (mod store zips are limited to 100 MB). On first start,
+when `user://CustomRadio/stations/number_stations_combined.ogg` is missing, the
+mod downloads `number_stations_combined.ogg` from the GitHub release asset
+(`releases/latest/download/number_stations_combined.ogg`) into that path. Place
+the file there yourself to skip the download; a station pointing at a local file
+that does not exist yet just waits for it instead of failing.
+
 ## Multiplayer
 
 Works with the game's own multiplayer (the Net autoload; LAN, Steam or WebRTC
@@ -125,7 +133,7 @@ Note it loads a fresh test world (it can create autosaves in `user://saves`).
 ## Files
 
 - `mods-unpacked/salmon85-CustomRadio/mod_main.gd` — entry: registers the script
-  extension, pumps streams, downloads tools
+  extension, pumps streams, downloads tools and the Number Stations recording
 - `.../custom_radio.gd` — station config + stream bookkeeping
 - `.../stream.gd` — ffmpeg / yt-dlp / playlist, PCM pump into AudioStreamGenerator
 - `.../extensions/tld_radio.gd` — the radio node extension
