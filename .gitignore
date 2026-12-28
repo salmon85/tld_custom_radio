@@ -4,3 +4,4 @@ obj/
 *.log
 stations/*.ogg
 .ilrepack/
+godot/dist/

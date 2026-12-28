@@ -1,5 +1,10 @@
 # Custom Radio — The Long Drive
 
+> **Godot version of the game:** The Long Drive's Godot build (new-test branch)
+> uses a separate native Godot mod instead of this BepInEx plugin. Source and
+> docs are in [`godot/`](godot/README.md); release 2.0.0 is for the Godot version.
+> This README and release 1.0.0 are for the old Unity build only.
+
 BepInEx 5 plugin that adds streaming internet radio stations to the in-game radio.
 Each station is assigned an AM or FM frequency, and can stream internet radio,
 Ogg/MP3/AAC streams, `.m3u` playlists, local `.ogg` files, YouTube videos, or
